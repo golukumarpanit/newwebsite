@@ -2,46 +2,33 @@
 const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('navMenu');
 
-hamburger.addEventListener('click', () => {
+hamburger.addEventListener('click', (e) => {
+  e.stopPropagation();
   navMenu.classList.toggle('active');
 });
 
+// Kisi bhi link par click karne par menu band ho
 document.querySelectorAll('.nav-link').forEach(link => {
   link.addEventListener('click', () => navMenu.classList.remove('active'));
 });
 
-// 2. Teachers & Students Auto Slider
-const sliderPositions = { facultyTrack: 0, studentTrack: 0 };
+// Screen par kahin bhi bahar click karne par menu band ho
+document.addEventListener('click', (e) => {
+  if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !hamburger.contains(e.target)) {
+    navMenu.classList.remove('active');
+  }
+});
 
-function moveSlider(trackId, direction) {
-  const track = document.getElementById(trackId);
-  const cards = track.querySelectorAll('.slide-card');
-  let visibleCards = window.innerWidth <= 768 ? 1 : (window.innerWidth <= 992 ? 2 : 3);
-  const maxIndex = cards.length - visibleCards;
-
-  sliderPositions[trackId] += direction;
-  if (sliderPositions[trackId] > maxIndex) sliderPositions[trackId] = 0;
-  if (sliderPositions[trackId] < 0) sliderPositions[trackId] = maxIndex;
-
-  const cardWidth = cards[0].offsetWidth + 24;
-  track.style.transform = `translateX(-${sliderPositions[trackId] * cardWidth}px)`;
-}
-
-setInterval(() => {
-  moveSlider('facultyTrack', 1);
-  moveSlider('studentTrack', 1);
-}, 3500);
-
-// 3. Student Login Modal
+// 3. Student Login Modal (Click karte hi menu bhi band hoga)
 const loginModal = document.getElementById('loginModal');
-document.getElementById('openLoginBtn').addEventListener('click', () => loginModal.style.display = 'flex');
-document.getElementById('closeLoginBtn').addEventListener('click', () => loginModal.style.display = 'none');
-
-document.getElementById('loginForm').addEventListener('submit', function(e) {
-  e.preventDefault();
-  alert('Welcome Student (' + document.getElementById('loginId').value + ')! Login Successful.');
+document.getElementById('openLoginBtn').addEventListener('click', () => {
+  navMenu.classList.remove('active');
+  loginModal.style.display = 'flex';
+});
+document.getElementById('closeLoginBtn').addEventListener('click', () => {
   loginModal.style.display = 'none';
 });
+
 
 // 4. Certificate Verification Demo
 document.getElementById('verifyForm').addEventListener('submit', function(e) {

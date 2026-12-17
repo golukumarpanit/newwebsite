@@ -31,7 +31,9 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); li
 .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
 .logo-icon { width: 48px; height: 48px; background: var(--navy); color: var(--gold); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 2px solid var(--gold); }
 .logo-text h1 { font-family: 'Cinzel', serif; font-size: 21px; color: var(--navy); line-height: 1.1; }
-.logo-text span { font-size: 11px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+/* ye global computer saksharta mission ka css hai  */
+/* .logo-text span { font-size: 14px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; } */
+.logo-text span { font-size: 14px; color: #130f54; font-weight: 800; text-transform: uppercase; }
 
 .nav-menu { display: flex; align-items: center; gap: 22px; }
 .nav-link { text-decoration: none; color: var(--navy); font-weight: 600; font-size: 15px; transition: 0.3s; }
@@ -149,3 +151,196 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); li
   .hero h2 { font-size: 30px; }
   .slide-card { min-width: 100%; }
 }
+/* PC par Round Menu button chhupa rahega */
+/* Logo Image Style (PC + Mobile) */
+.logo-img-box {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 2px solid #f59e0b;
+  flex-shrink: 0;
+}
+.logo-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* PC par mobile elements chhupe rahenge */
+.round-menu-btn,
+.mobile-marquee-bar {
+  display: none;
+}
+
+/* Tablet & Mobile Layout (992px se chhoti screen) */
+@media (max-width: 992px) {
+  .courses-grid, .about-grid, .dual-box-grid, .footer-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .slide-card { min-width: calc(50% - 12px); }
+
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    width: 100%;
+    padding: 10px 0 0 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .nav-container {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+  }
+
+  /* Row 1: Logo + Bada GCSM INSTITUTE + Round Menu Button */
+  .header-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px 10px 15px;
+    width: 100%;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-img-box {
+    width: 44px;
+    height: 44px;
+  }
+  .logo-text h1 {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+  }
+  .desktop-tagline {
+    display: none;
+  }
+
+  /* Round Menu Button */
+  .round-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 50px;
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 13px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+    flex-shrink: 0;
+  }
+
+  /* Row 2: Neat & Clean Cream Bar + Navy & Orange Bold Text */
+  .mobile-marquee-bar {
+    display: block;
+    width: 100%;
+    background: #fffdf7;
+    border-top: 1px solid #f1e6d0;
+    border-bottom: 1px solid #f1e6d0;
+    overflow: hidden;
+    padding: 7px 0;
+  }
+  .mobile-marquee-track {
+    display: inline-block;
+    white-space: nowrap;
+    animation: slideLeftToRight 11s linear infinite;
+  }
+  .mobile-marquee-track span {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+  }
+  .mobile-marquee-track .text-navy {
+    color: #130f54;
+  }
+  .mobile-marquee-track .text-orange {
+    color: #ef8b08;
+  }
+
+  @keyframes slideLeftToRight {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100vw); }
+  }
+
+  /* Scrollable Dropdown Menu List */
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 75vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: #0f172a;
+    padding: 15px 20px 25px;
+    z-index: 9999;
+    border-top: 2px solid #f59e0b;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.35);
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-menu .nav-link {
+    color: #f8fafc;
+    padding: 12px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+    display: block;
+  }
+
+  /* Special VIP Student Login Button */
+  .nav-menu .special-login-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 15px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+/* Small Mobile Screen (768px se chhoti screen) */
+@media (max-width: 768px) {
+  .hero h2 { font-size: 30px; }
+  .slide-card { min-width: 100%; }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 20px;
+}
+
+
+
+
+

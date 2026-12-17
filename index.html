@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Global Computer Saksharta Mission | Premier IT College</title>
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="https://cloudflare.com">
+  <link rel="stylesheet" href="https://cloudflare.com">  
   <link rel="stylesheet" href="style.css">
+  
 </head>
 <body>
 
@@ -21,17 +22,37 @@
     </div>
   </div>
 
-  <!-- Header -->
+  <!-- Header -->     
+    <!-- Header -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
-      <a href="#home" class="logo">
-        <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-        <div class="logo-text">
-          <h1>GCSM INSTITUTE</h1>
-          <span>Global Computer Saksharta Mission</span>
-        </div>
-      </a>
+      <div class="header-top-row">
+        <a href="#home" class="logo">
+          <!-- Logo Image (Yahan apne logo ki image file ka naam/URL dalein) -->
+          <div class="logo-img-box">
+            <img src="https://gscm.netlify.app/static/media/logo.d2fd2657cb14f149308d.png" alt="GCSM Logo">
+          </div>
+          <div class="logo-text">
+            <h1>GCSM INSTITUTE</h1>
+            <span class="desktop-tagline">Global Computer Saksharta Mission</span>
+          </div>
+        </a>
 
+        <!-- Mobile Round Menu Button -->
+        <button class="hamburger round-menu-btn" id="hamburger" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i> Menu
+        </button>
+      </div>
+
+      <!-- Mobile Par Left-to-Right Chalne Wala Full Name -->            
+      <div class="mobile-marquee-bar">
+        <div class="mobile-marquee-track">
+          <span><strong class="text-navy">GLOBAL COMPUTER SAKSHARTA</strong> <strong class="text-orange">MISSION</strong></span>
+        </div>
+      </div>
+
+
+      <!-- Menu Links & Special Student Login -->
       <nav class="nav-menu" id="navMenu">
         <a href="#home" class="nav-link active">Home</a>
         <a href="#about" class="nav-link">About</a>
@@ -40,14 +61,11 @@
         <a href="#students" class="nav-link">Students</a>
         <a href="#verify" class="nav-link">Certificate</a>
         <a href="#contact" class="nav-link">Contact</a>
-        <button class="btn-login" id="openLoginBtn"><i class="fa-solid fa-user-lock"></i> Student Login</button>
+        <button class="btn-login special-login-btn" id="openLoginBtn"><i class="fa-solid fa-user-graduate"></i> Student Login</button>
       </nav>
-
-      <div class="hamburger" id="hamburger">
-        <i class="fa-solid fa-bars"></i>
-      </div>
     </div>
   </header>
+  <!-- header end  -->
 
   <!-- Notice Ticker -->
   <div class="notice-ticker">
@@ -279,8 +297,8 @@
         </div>
         <button class="slider-btn next-btn" onclick="moveSlider('studentTrack', 1)"><i class="fa-solid fa-chevron-right"></i></button>
       </div>
-    </div>
-  </section>
+    </div>   
+  </section>  
 
   <!-- Certificate Verify & Admission Form -->
   <section id="verify" class="section bg-light">
@@ -314,6 +332,9 @@
       </div>
     </div>
   </section>
+  <!-- Certificate Verify & Admission Form ended -->
+
+
 
   <!-- Black Location Bar & Footer -->
   <footer class="black-footer">
@@ -364,8 +385,7 @@
       © 2026 Global Computer Saksharta Mission. All Rights Reserved.
     </div>
   </footer>
-
-  <!-- Student Login Modal -->
+  
   <!-- Student Login Modal -->
 <div class="modal-backdrop" id="loginModal">
   <div class="modal-box">
@@ -388,7 +408,7 @@
 </div>
 <!-- Log in Form end -->
 
-  <!-- Log in Form end -->
+  
 
   <!-- JavaScript File Link -->
   <script src="script.js"></script>
