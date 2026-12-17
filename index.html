@@ -366,21 +366,29 @@
   </footer>
 
   <!-- Student Login Modal -->
-  <div class="modal-backdrop" id="loginModal">
-    <div class="modal-box">
-      <span class="close-modal" id="closeLoginBtn">&times;</span>
-      <div class="text-center">
-        <i class="fa-solid fa-user-graduate modal-icon"></i>
-        <h3>Student Portal Login</h3>
-        <p>Apna Student ID aur Password dalein.</p>
-      </div>
-      <form id="loginForm" class="custom-form">
-        <input type="text" id="loginId" placeholder="Student ID (e.g. GCSM101)" required>
-        <input type="password" id="loginPass" placeholder="Password" required>
-        <button type="submit" class="btn-primary w-100">Login to Dashboard</button>
-      </form>
+  <!-- Student Login Modal -->
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box">
+    <span class="close-modal" id="closeLoginBtn">&times;</span>
+    <div class="text-center">
+      <i class="fa-solid fa-user-graduate modal-icon"></i>
+      <h3>Student Portal Login</h3>
+      <p>Apna Registered Mobile Number aur Password dalein.</p>
     </div>
+
+    <!-- Dues / Error Notification Box -->
+    <div id="loginAlertBox" style="display:none; background:#fff3cd; color:#856404; border:1px solid #ffeeba; padding:12px; border-radius:8px; margin-bottom:15px; font-size:14px; line-height:1.5; font-weight:500;"></div>
+
+    <form id="loginForm" class="custom-form">
+      <input type="tel" id="loginMobile" placeholder="10-Digit Mobile Number" maxlength="10" required>
+      <input type="password" id="loginPass" placeholder="Password" required>
+      <button type="submit" id="loginSubmitBtn" class="btn-primary w-100">Login to Dashboard</button>
+    </form>
   </div>
+</div>
+<!-- Log in Form end -->
+
+  <!-- Log in Form end -->
 
   <!-- JavaScript File Link -->
   <script src="script.js"></script>

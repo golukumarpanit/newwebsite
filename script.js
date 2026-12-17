@@ -61,3 +61,49 @@ document.getElementById('admissionForm').addEventListener('submit', function(e) 
   alert('Dhanyawad ' + document.getElementById('stuName').value + '! Aapka form submit ho gaya hai.');
   this.reset();
 });
+
+
+const LOGIN_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwULgVC4JmRiuDdoe1Mc_NSwP2NGFpcdg6867ZbCNy5FsRrUB62wdNtiAtkvDq6sf91/exec";
+
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+
+  const mobile = document.getElementById("loginMobile").value.trim();
+  const password = document.getElementById("loginPass").value.trim();
+  const btn = document.getElementById("loginSubmitBtn");
+  const alertBox = document.getElementById("loginAlertBox");
+
+  alertBox.style.display = "none";
+
+  if (mobile.length !== 10 || isNaN(mobile)) {
+    alertBox.innerText = "Kripya sahi 10-digit mobile number dalein.";
+    alertBox.style.display = "block";
+    return;
+  }
+
+  btn.innerText = "Verifying...";
+  btn.disabled = true;
+
+  fetch(`${LOGIN_SCRIPT_URL}?mobile=${encodeURIComponent(mobile)}&password=${encodeURIComponent(password)}`)
+    .then(res => res.json())
+    .then(data => {
+      btn.innerText = "Login to Dashboard";
+      btn.disabled = false;
+
+      if (data.status === "success") {
+        localStorage.setItem("gcsmStudentData", JSON.stringify(data));
+        window.location.href = "dashboard.html";
+      } else {
+        // Dues pending (Hindi message) ya galat password/number dikhayega
+        alertBox.innerText = data.message;
+        alertBox.style.display = "block";
+      }
+    })
+    .catch(err => {
+      btn.innerText = "Login to Dashboard";
+      btn.disabled = false;
+      alertBox.innerText = "Network error! Kripya thodi der baad koshish karein.";
+      alertBox.style.display = "block";
+      console.error(err);
+    });
+});

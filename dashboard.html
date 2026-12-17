@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | GCSM Institute</title>
+  <link rel="stylesheet" href="https://cloudflare.com">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: #f4f7fb; color: #1e293b; }
+
+    /* Top Header */
+    .topbar { background: #0f172a; color: #fff; padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .topbar h2 { font-size: 20px; letter-spacing: 0.5px; color: #f8fafc; }
+    .topbar span { color: #f59e0b; }
+    .logout-btn { background: #ef4444; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+    .logout-btn:hover { background: #dc2626; }
+
+    .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
+
+    /* Profile Card */
+    .profile-card { background: #fff; border-radius: 14px; padding: 25px; display: flex; align-items: center; gap: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; flex-wrap: wrap; }
+    
+    /* Future Photo Space */
+    .photo-box { width: 110px; height: 110px; border-radius: 50%; background: #e2e8f0; border: 3px solid #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; flex-shrink: 0; overflow: hidden; }
+    .photo-box i { font-size: 40px; }
+    .photo-box small { font-size: 10px; margin-top: 4px; font-weight: 600; }
+
+    .profile-info h1 { font-size: 24px; color: #0f172a; margin-bottom: 6px; }
+    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 25px; font-size: 14px; color: #475569; }
+    .info-grid strong { color: #0f172a; }
+
+    /* Stats & Fee Cards */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; margin-bottom: 35px; }
+    .stat-card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); border-left: 5px solid #0f172a; }
+    .stat-card.paid { border-left-color: #10b981; }
+    .stat-card.dues { border-left-color: #ef4444; }
+    .stat-card.batch { border-left-color: #f59e0b; }
+    .stat-card p { font-size: 13px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 8px; }
+    .stat-card h3 { font-size: 22px; color: #0f172a; }
+
+    /* Study Notes Section */
+    .section-title { font-size: 20px; color: #0f172a; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .note-card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); transition: transform 0.2s; border: 1px solid #e2e8f0; }
+    .note-card:hover { transform: translateY(-4px); }
+    .note-card i { font-size: 28px; color: #2563eb; margin-bottom: 12px; }
+    .note-card h4 { font-size: 17px; margin-bottom: 8px; color: #0f172a; }
+    .note-card p { font-size: 13px; color: #64748b; margin-bottom: 15px; line-height: 1.4; }
+    .note-btn { display: inline-block; text-decoration: none; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+    .note-btn:hover { background: #1e293b; }
+
+    @media (max-width: 600px) {
+      .profile-card { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="topbar">
+    <h2>GCSM <span>Student Portal</span></h2>
+    <button class="logout-btn" onclick="logoutStudent()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+
+  <div class="container">
+    <!-- Profile Section -->
+    <div class="profile-card">
+      <!-- Photo Placeholder (Future use ke liye ready) -->
+      <div class="photo-box" id="studentPhotoContainer">
+        <i class="fa-solid fa-user"></i>
+        <small>PHOTO</small>
+      </div>
+
+      <div class="profile-info" style="flex: 1;">
+        <h1 id="stName">Loading...</h1>
+        <span class="badge" id="stCourse">Course</span>
+        <div class="info-grid">
+          <div><i class="fa-solid fa-phone"></i> <strong>Student Mob:</strong> <span id="stMobile">-</span></div>
+          <div><i class="fa-solid fa-user-tie"></i> <strong>Guardian:</strong> <span id="stGuardian">-</span></div>
+          <div><i class="fa-solid fa-mobile-screen"></i> <strong>Guardian Mob:</strong> <span id="stGuardianMob">-</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course & Fee Summary Cards -->
+    <div class="cards-grid">
+      <div class="stat-card batch">
+        <p><i class="fa-regular fa-clock"></i> Batch Timing</p>
+        <h3 id="stBatch">-</h3>
+      </div>
+      <div class="stat-card paid">
+        <p><i class="fa-solid fa-circle-check"></i> Paid Amount</p>
+        <h3>₹<span id="stPaid">0</span></h3>
+      </div>
+      <div class="stat-card dues">
+        <p><i class="fa-solid fa-circle-exclamation"></i> Dues Amount</p>
+        <h3>₹<span id="stDues">0</span></h3>
+      </div>
+    </div>
+
+    <!-- Study Notes Section (Static / Non-Sheet Section) -->
+    <h3 class="section-title"><i class="fa-solid fa-book-open-reader" style="color:#f59e0b;"></i> Study Notes & Practice Material</h3>
+    <div class="notes-grid">
+      <div class="note-card">
+        <i class="fa-solid fa-laptop-code"></i>
+        <h4>ADCA Complete Notes</h4>
+        <p>Fundamentals, MS Office, Tally, HTML, aur Internet ke chapter-wise PDF notes.</p>
+        <a href="#" class="note-btn" onclick="alert('Notes link jald hi update kiya jayega!')">Open Notes</a>
+      </div>
+      <div class="note-card">
+        <i class="fa-solid fa-file-word"></i>
+        <h4>DCA Study Material</h4>
+        <p>Computer Basics, Windows, MS Word, Excel, aur PowerPoint ke important questions.</p>
+        <a href="#" class="note-btn" onclick="alert('Notes link jald hi update kiya jayega!')">Open Notes</a>
+      </div>
+      <div class="note-card">
+        <i class="fa-solid fa-calculator"></i>
+        <h4>Tally Prime & GST</h4>
+        <p>Voucher entry, Ledger creation, GST billing, aur practical assignment sheets.</p>
+        <a href="#" class="note-btn" onclick="alert('Notes link jald hi update kiya jayega!')">Open Notes</a>
+      </div>
+      <div class="note-card">
+        <i class="fa-solid fa-keyboard"></i>
+        <h4>Hindi & English Typing</h4>
+        <p>Daily typing practice charts, Mangal/Kruti Dev keyboard layout aur speed tips.</p>
+        <a href="#" class="note-btn" onclick="alert('Typing material jald hi update kiya jayega!')">Start Practice</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Check login session
+    const rawData = localStorage.getItem("gcsmStudentData");
+    if (!rawData) {
+      window.location.href = "index.html";
+    } else {
+      const student = JSON.parse(rawData);
+      document.getElementById("stName").innerText = student.name;
+      document.getElementById("stCourse").innerText = student.course;
+      document.getElementById("stMobile").innerText = student.mobile;
+      document.getElementById("stGuardian").innerText = student.guardianName;
+      document.getElementById("stGuardianMob").innerText = student.guardianMobile;
+      document.getElementById("stBatch").innerText = student.batchTime;
+      document.getElementById("stPaid").innerText = student.paidAmount;
+      document.getElementById("stDues").innerText = student.duesAmount;
+    }
+
+    function logoutStudent() {
+      localStorage.removeItem("gcsmStudentData");
+      window.location.href = "index.html";
+    }
+  </script>
+</body>
+</html>
