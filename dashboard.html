@@ -19,15 +19,47 @@
     .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; }
 
     /* Profile Card */
-    .profile-card { background: #fff; border-radius: 14px; padding: 25px; display: flex; align-items: center; gap: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; flex-wrap: wrap; }
+    .profile-card { background: #fff; border-radius: 14px; padding: 25px; display: flex; align-items: center; gap: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 25px; flex-wrap: wrap; border-top: 4px solid #0f172a; }
     
-    /* Future Photo Space */
-    .photo-box { width: 110px; height: 110px; border-radius: 50%; background: #e2e8f0; border: 3px solid #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; flex-shrink: 0; overflow: hidden; }
+    /* Photo Box */
+    .photo-box { width: 115px; height: 115px; border-radius: 50%; background: #e2e8f0; border: 3px solid #f59e0b; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #64748b; flex-shrink: 0; overflow: hidden; position: relative; }
     .photo-box i { font-size: 40px; }
     .photo-box small { font-size: 10px; margin-top: 4px; font-weight: 600; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .profile-info h1 { font-size: 24px; color: #0f172a; margin-bottom: 6px; }
-    .badge { display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .profile-info h1 { font-size: 25px; color: #0f172a; margin-bottom: 10px; font-weight: 700; }
+
+    /* Upgraded Luxury Course Badge */
+    .course-showcase {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 16px;
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 4px 14px rgba(30, 58, 138, 0.22);
+    }
+    .course-showcase i {
+      color: #fbbf24;
+      font-size: 16px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px;
+      border-radius: 50%;
+    }
+    .course-label {
+      color: #fde68a;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      font-weight: 700;
+    }
+
     .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 25px; font-size: 14px; color: #475569; }
     .info-grid strong { color: #0f172a; }
 
@@ -51,10 +83,21 @@
     .note-btn { display: inline-block; text-decoration: none; background: #0f172a; color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; }
     .note-btn:hover { background: #1e293b; }
 
+    
+
     @media (max-width: 600px) {
       .profile-card { flex-direction: column; text-align: center; }
+      .course-showcase { justify-content: center; }
     }
   </style>
+  <script>
+  const faLink = document.createElement("link");
+  faLink.rel = "stylesheet";
+  faLink.href = "https://" + "https://cloudflare.com";
+  document.head.appendChild(faLink);
+</script>
+
+
 </head>
 <body>
 
@@ -67,7 +110,7 @@
   <div class="container">
     <!-- Profile Section -->
     <div class="profile-card">
-      <!-- Photo Placeholder (Future use ke liye ready) -->
+      <!-- Student Photo (Column L se auto-load hoga) -->
       <div class="photo-box" id="studentPhotoContainer">
         <i class="fa-solid fa-user"></i>
         <small>PHOTO</small>
@@ -75,10 +118,19 @@
 
       <div class="profile-info" style="flex: 1;">
         <h1 id="stName">Loading...</h1>
-        <span class="badge" id="stCourse">Course</span>
+        
+        <!-- Sundar Course Design -->
+        <div class="course-showcase">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <div>
+            <span class="course-label">Enrolled Course:</span>
+            <span id="stCourse">Course</span>
+          </div>
+        </div>
+
         <div class="info-grid">
           <div><i class="fa-solid fa-phone"></i> <strong>Student Mob:</strong> <span id="stMobile">-</span></div>
-          <div><i class="fa-solid fa-user-tie"></i> <strong>Guardian:</strong> <span id="stGuardian">-</span></div>
+          <div><i class="fa-solid fa-user-tie"></i> <strong>Guardian Name :</strong> <span id="stGuardian">-</span></div>
           <div><i class="fa-solid fa-mobile-screen"></i> <strong>Guardian Mob:</strong> <span id="stGuardianMob">-</span></div>
         </div>
       </div>
@@ -90,17 +142,19 @@
         <p><i class="fa-regular fa-clock"></i> Batch Timing</p>
         <h3 id="stBatch">-</h3>
       </div>
+      
       <div class="stat-card paid">
         <p><i class="fa-solid fa-circle-check"></i> Paid Amount</p>
         <h3>₹<span id="stPaid">0</span></h3>
       </div>
+      
       <div class="stat-card dues">
         <p><i class="fa-solid fa-circle-exclamation"></i> Dues Amount</p>
         <h3>₹<span id="stDues">0</span></h3>
       </div>
     </div>
 
-    <!-- Study Notes Section (Static / Non-Sheet Section) -->
+    <!-- Study Notes Section -->
     <h3 class="section-title"><i class="fa-solid fa-book-open-reader" style="color:#f59e0b;"></i> Study Notes & Practice Material</h3>
     <div class="notes-grid">
       <div class="note-card">
@@ -131,6 +185,28 @@
   </div>
 
   <script>
+    // Google Drive Link ko Direct Image URL mein badalne ka function
+    function formatDrivePhoto(url) {
+  if (!url) return "";
+  let fileId = "";
+  if (url.includes("id=")) {
+    fileId = url.split("id=")[1].split("&")[0];
+  } else if (url.includes("/d/")) {
+    fileId = url.split("/d/")[1].split("/")[0];
+  }
+  if (fileId) {
+    const p1 = "https:";
+    const p2 = "//drive.";
+    const p3 = "google.";
+    const p4 = "com/thumbnail?id=";
+    return p1 + p2 + p3 + p4 + fileId + "&sz=w400";
+  }
+  return url;
+}
+
+
+
+
     // Check login session
     const rawData = localStorage.getItem("gcsmStudentData");
     if (!rawData) {
@@ -145,6 +221,13 @@
       document.getElementById("stBatch").innerText = student.batchTime;
       document.getElementById("stPaid").innerText = student.paidAmount;
       document.getElementById("stDues").innerText = student.duesAmount;
+
+      // Photo Load (Column L)
+      if (student.photoUrl) {
+        const directImgUrl = formatDrivePhoto(student.photoUrl);
+        const photoBox = document.getElementById("studentPhotoContainer");
+        photoBox.innerHTML = `<img src="${directImgUrl}" alt="Student Photo" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-user\\'></i><small>PHOTO</small>'">`;
+      }
     }
 
     function logoutStudent() {
