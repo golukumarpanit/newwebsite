@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Search Panel</title>
+  <link rel="stylesheet" href="certificate-verify.css">
+  <script src="certificate-verify.js"></script>
+  <script src="https://cloudflare.com"></script>
+
+
+  <style>
+    
+  </style>
+</head>
+<body>
+  <div class="context">
+    <div class="context__inner">
+      <div class="marquee">
+        <div class="company-title">
+          GLOBAL COMPUTER SAKSHARTHA MISSION (GCSM)
+        </div>
+      </div>
+    </div>
+    
+  </div>  <!--header closer hai ye --> 
+  <div class="Results">Results</div> 
+  
+  <!-- yaha se pannel chal rha hai -->
+   <div class="adca-box-merge">
+    <!-- ----ADCA---- -->
+      <div class="panel">
+        <div class="panel-container">
+          <div class="input-box">
+            <label class="swag" for="course">ADVANCE DIPLOMA IN <br> COMPUTER APPLICATION <br> (ADCA)</label>
+            <select id="ADCA-COURSES" hidden>          
+              <option value="adca"> ADCA </option>
+            </select>      
+          </div>
+          
+          <div class="input-box">
+            <label for="YEAR">Choose Batch</label>
+            <select id="adca-session">
+              <!-- <option value="">-- Choose Year --</option> -->
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              
+            </select>      
+          </div>
+
+          <div class="input-box">
+            <label for="rollNo">Enter Roll Number</label>
+            <input type="text" id="adca-rollNo" placeholder="Enter ADCA Roll Number">
+          </div>
+
+        </div>
+        <!-- ADCA Button -->
+        <button class="btn search-btn" onclick="searchADCA()">Check Result</button>
+      </div>
+      <!-- yaha tak pannel me chal rha hai  -->
+    
+    <!-- TYPING -->
+      <div class="panel">
+        <div class="panel-container">
+          <div class="input-box">
+            <label class="swag" for="course">HINDI & ENGLISH TYPING (HETYP) <br> </label>
+            <select id="typing-course" hidden>          
+              <option value="typing2024">TYPING</option>
+                        
+            </select>      
+          </div>
+          
+          <div class="input-box">
+            <label for="YEAR">Choose Batch</label>
+            <select id="typing-session"> <!-- Yaha Typing Courses Chal Rha hai-->                  
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              
+            </select>      
+          </div>
+
+          <div class="input-box">
+            <label for="rollNo">Enter Roll Number</label>
+            <input type="text" id="typing-rollNo" placeholder="Enter Typing Roll Number">
+          </div>
+
+        </div>
+        <!-- Typing Button -->
+        <button class="btn search-btn" onclick="searchTyping()">Check Result</button>
+      </div>
+
+    <!-- MARKSHEETS  -->
+      <div class="panel">
+        <div class="panel-container">
+          <div class="input-box">
+            <label class="swag" for="course"> MARKSHEET </label>
+            <select id="marksheet-course" hidden>    
+              <option value="Marksheets">Marksheet</option>
+            </select>      
+          </div>
+          
+          <div class="input-box">
+            <label for="YEAR">Choose Batch</label>
+            <select id="marksheet-session">
+              <!-- <option value="">-- Choose Year --</option> -->
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              
+            </select>      
+          </div>
+
+          <div class="input-box">
+            <label for="rollNo">Enter Roll Number</label>
+            <input type="text" id="marksheet-rollNo" placeholder="Enter Roll Number">
+          </div>
+
+        </div>
+        <!-- Marksheet Button -->
+      <button class="btn search-btn" onclick="searchMarksheet()">Check Result</button>
+      </div> <!-- ye hai marksheet ka code hai  -->      
+
+    </div><!--Ye adca-box-merge closer hai -->
+
+
+  <!-- yaha tak typing coureses tak hai  -->
+    <div class="ourservice">
+      <div class="ourservice_context">
+        <!-- <div class="हमारी सेवाएँ (GCSM)" style="font-size: 20pt; color: red;">हमारी सेवाएँ (GCSM)</div> -->
+         <div class="box-row">
+            <div class="box_container">
+                <h3>DCA & ADCA</h3>
+                <p>Diploma in Computer Applications और Advanced Diploma - बेसिक से एडवांस कंप्यूटर कोर्स।</p>
+            </div>
+            <div class="box_container">
+                <h3>Tally Certification</h3>
+                <p>अकाउंटिंग और ई-अकाउंटिंग कोर्स - जॉब रेडी ट्रेनिंग।</p>
+            </div>
+            <div class="box_container">
+                <h3>Full Stack Web Development</h3>
+                <p>वेब डिजाइनिंग, डेवलपमेंट और सॉफ्टवेयर ट्रेनिंग।</p>
+            </div>
+         </div>          
+          
+        <div class="box-row">
+          <div class="box_container">
+              <h3>Placement Assistance</h3>
+              <p>100% प्रैक्टिकल ट्रेनिंग के साथ जॉब प्लेसमेंट मदद।</p>
+          </div>
+          <div class="box_container">
+              <h3>Hardware & Networking</h3>
+              <p>हार्डवेयर, नेटवर्किंग और मल्टीमीडिया कोर्स।</p>
+          </div>
+          <div class="box_container">
+              <h3>ISO Certified Training</h3>
+              <p>उद्योग मान्यता प्राप्त कोर्स - छोटे बैच, एक्सपीरियंस्ड फैकल्टी।</p>
+          </div>
+
+        </div>
+        
+      </div>
+      <div class="ourservice_context_R"> </div>      
+    </div>
+    <div class="WebsiteLinks">
+      <div class="Section_One">
+        <div class="Content_section">
+          <h2 style="color: white;"> About </h2>
+          <a href="pumplet.html" class="buttom" target="_blank">Poster</a>
+          <a href="B.Ed.html" class="buttom" target="_blank">Jilaparisad Poster </a>
+          <a href="B.Ed_F.html" class="buttom" target="_blank">B.Ed Poster </a>
+          <a href="ElectionPoster.html" class="buttom" target="_blank">Election Poster </a>
+          <a href="https://www.youtube.com/@GCSM" class="buttom" target="_blank">Enquiry </a>
+          <a href="https://classplusapp.com/w/gcsmcomputereducation" class="buttom" target="_blank">Our Courses </a>
+          <a href="https://classplusapp.com/w/gcsmcomputereducation" class="buttom" target="_blank">Our App </a>
+          <a href="https://www.youtube.com/@GCSM" class="buttom" target="_blank">Our Demo </a>
+        </div>
+        <div class="Content_section"></div>
+        <div class="Content_section">
+          <img src="gcsM.png"   alt="Logo">
+          <div class="campus" style="color: #F27E00;">Compus</div>
+          <div class="adress" style="color: white;">Lohar Lane,Mussallahpur Hatt Patna06 <br> 9852875207 <br> 9546809878</div>
+        </div>
+        <div class="Content_section"></div>
+        <div class="Content_section"></div>
+      </div>
+    </div>
+  </div><!--Ye context closer hai -->
+</body>
+</html>
