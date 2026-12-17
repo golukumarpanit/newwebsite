@@ -98,9 +98,19 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); li
 /* Sliders, Forms, Black Footer & Modal */
 .slider-wrapper { position: relative; display: flex; align-items: center; }
 .slider-viewport { overflow: hidden; width: 100%; }
+/* yaha slide ka trasition hai  */
 .slider-track { display: flex; gap: 24px; transition: transform 0.5s ease-in-out; }
+
 .slide-card { min-width: calc(33.333% - 16px); background: var(--white); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); color: var(--text-dark); }
-.slide-card img { width: 100%; height: 260px; object-fit: cover; }
+/* this img for director  */
+.slide-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: center 10%; /* 25% ko badal kar aap apne hisab se upar-niche adjust kar sakte hain */
+}
+
+
 .card-info { padding: 18px; text-align: center; }
 .card-info .role { font-size: 12px; font-weight: 700; color: var(--gold-hover); text-transform: uppercase; }
 .card-info h3 { font-size: 20px; color: var(--navy); margin: 4px 0; }
@@ -339,6 +349,146 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); li
   z-index: 10000;
   padding: 20px;
 }
+
+/* special for verification page */
+/* Certificate Dropdown Styling (Saaf Indicator ke Saath) */
+/* Certificate Dropdown ko Saaf Pill/Button Look Dena */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: rgba(245, 158, 11, 0.12); /* Halka gold/amber background */
+  border: 1.5px solid rgba(245, 158, 11, 0.6); /* Halka saaf border */
+  padding: 6px 14px !important;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover ya Open hone par background aur border highlight ho */
+.nav-dropdown:hover .dropdown-toggle,
+.nav-dropdown.open .dropdown-toggle {
+  background-color: #f59e0b;
+  color: #0f172a !important;
+  border-color: #f59e0b;
+}
+
+.dropdown-toggle i {
+  font-size: 11px;
+  transition: transform 0.25s ease;
+}
+
+.nav-dropdown.open .dropdown-toggle i,
+.nav-dropdown:hover .dropdown-toggle i {
+  transform: rotate(180deg);
+}
+
+/* Desktop par hover se bhi khule */
+@media (min-width: 769px) {
+  .nav-dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeInDown 0.2s ease;
+  }
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background-color: #ffffff;
+  min-width: 255px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  border-radius: 8px;
+  padding: 6px 0;
+  z-index: 9999;
+  border: 1px solid #e2e8f0;
+  border-top: 3px solid #f59e0b;
+}
+
+.nav-dropdown.open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.2s ease;
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: #fffbeb;
+  color: #b45309;
+  padding-left: 20px;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Menu ke Andar Styling */
+@media (max-width: 768px) {
+  .nav-dropdown {
+    width: 100%;
+    text-align: center;
+  }
+  .dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* Text aur arrow ko beech (center) me layega */
+    width: auto; /* Puri chaudai lene ke bajaye text ke barabar rahega */
+    min-width: 160px;
+    margin: 4px auto;
+    padding: 8px 18px !important;
+  }
+  .dropdown-menu {
+    position: static;
+    width: 90%;
+    margin: 6px auto;
+    box-shadow: none;
+    background-color: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 2px solid #f59e0b;
+  }
+  .dropdown-item {
+    justify-content: center; /* Dropdown ke andar ke options bhi center me rahenge */
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Mobile par Verification Frame ki height adjust karne ke liye (khali jagah bachane ke liye) */
+@media (max-width: 768px) {
+  #verifyFrame {
+    height: 880px !important;
+  }
+}
+
+
 
 
 

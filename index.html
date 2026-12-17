@@ -59,7 +59,24 @@
         <a href="#courses" class="nav-link">Courses</a>
         <a href="#faculty" class="nav-link">Faculty</a>
         <a href="#students" class="nav-link">Students</a>
-        <a href="#verify" class="nav-link">Certificate</a>
+        <!-- Dropdown Menu of Certificate -->
+        <div class="nav-dropdown">
+          <a href="javascript:void(0)" class="nav-link dropdown-toggle">
+            Certificate &#9662; <i class="fa-solid fa-chevron-down" style="font-size: 11px; margin-left: 4px;"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="javascript:void(0)" class="dropdown-item" onclick="openVerifyPage('certificate')">
+              <i class="fa-solid fa-certificate"></i> Online Certificate Verification
+            </a>
+            <a href="javascript:void(0)" class="dropdown-item" onclick="openVerifyPage('marksheet')">
+              <i class="fa-solid fa-file-lines"></i> Online Marksheet Verification
+            </a>
+          </div>
+        </div>
+
+        
+        
+
         <a href="#contact" class="nav-link">Contact</a>
         <button class="btn-login special-login-btn" id="openLoginBtn"><i class="fa-solid fa-user-graduate"></i> Student Login</button>
       </nav>
@@ -74,6 +91,23 @@
       Admissions Open for New Batch 2026-27 in ADCA, DCA, Tally Prime & Typing! | 100% Practical Lab Facility | Verify your Certificate Online.
     </marquee>
   </div>
+
+  <!-- this relatable form drop of verification --> 
+   <!-- Header Ke Andar Khulne Wala Verification Page Container -->
+    <section id="verificationWorkspace" style="display: none; min-height: 75vh; background: #f8fafc; padding: 30px 0;">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+          <h3 id="workspaceTitle" style="color: #0f172a; margin: 0;">Online Certificate Verification</h3>
+          <button onclick="closeVerifyPage()" class="btn-primary" style="padding: 8px 16px; font-size: 14px;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Home
+          </button>
+        </div>
+
+        <!-- Zero CSS Conflict ke liye Isolated Frame -->
+        <iframe id="verifyFrame" src="" style="width: 100%; height: 1350px; border: none; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 20px rgba(0,0,0,0.08);"></iframe>
+      </div>
+    </section>
+
 
   <!-- Hero Section -->
   <section id="home" class="hero">
@@ -100,7 +134,7 @@
   <section id="about" class="section about-section">
     <div class="container about-grid">
       <div class="about-images">
-        <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="College Classroom" class="img-main">
+        <img src="https://i.postimg.cc/8k26FG5t/CAM-1596-final.jpg" alt="College Classroom" class="img-main">
         <div class="experience-badge">
           <h4>10+ Years</h4>
           <p>Of Academic Excellence</p>
@@ -211,27 +245,27 @@
         <div class="slider-viewport">
           <div class="slider-track" id="facultyTrack">
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Teacher 1">
+              <img src="https://i.postimg.cc/BvjSc87B/DSC-0080-light-blue.jpg" alt="Teacher 1">
               <div class="card-info">
                 <span class="role">Director & Senior Mentor</span>
-                <h3>Prof. R. K. Sharma</h3>
-                <p>MCA, 12+ Years Experience</p>
+                <h3>Gautam kumar </h3>
+                <p>12+ Years Experience</p>
               </div>
             </div>
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Teacher 2">
+              <img src="https://i.postimg.cc/8k26FG5t/CAM-1596-final.jpg" alt="Teacher 2">
               <div class="card-info">
                 <span class="role">Accounting & Tally Head</span>
-                <h3>Priya Verma</h3>
-                <p>M.Com, Tally Prime & GST Expert</p>
+                <h3>Akash Pandey</h3>
+                <p>MCA, Tally Prime & GST Expert</p>
               </div>
             </div>
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Teacher 3">
+              <img src="https://i.postimg.cc/BvjSc87B/DSC-0080-light-blue.jpg" alt="Teacher 3">
               <div class="card-info">
                 <span class="role">Programming Instructor</span>
-                <h3>Amit Kumar</h3>
-                <p>B.Tech (CSE), Web & Database Specialist</p>
+                <h3>Gautam kumar</h3>
+                <p>Web & Database Specialist</p>
               </div>
             </div>
             <div class="slide-card">
@@ -262,7 +296,7 @@
         <div class="slider-viewport">
           <div class="slider-track" id="studentTrack">
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Student 1">
+              <img src="https://static.vecteezy.com/system/resources/thumbnails/049/174/246/small/a-smiling-young-indian-man-with-formal-shirts-outdoors-photo.jpg" alt="Student 1">
               <div class="card-info">
                 <span class="role">ADCA Topper • 94%</span>
                 <h3>Rahul Kumar</h3>
@@ -270,7 +304,7 @@
               </div>
             </div>
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Student 2">
+              <img src="https://img.magnific.com/free-photo/cheerful-casual-young-woman-celebrating_53876-64960.jpg?semt=ais_hybrid&w=740&q=80" alt="Student 2">
               <div class="card-info">
                 <span class="role">Tally Prime Batch</span>
                 <h3>Anjali Kumari</h3>
@@ -278,7 +312,7 @@
               </div>
             </div>
             <div class="slide-card">
-              <img src="https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=" alt="Student 3">
+              <img src="https://i.postimg.cc/Wzyc5VW4/20261217-185502-jpg.jpg" alt="Student 3">
               <div class="card-info">
                 <span class="role">Practical Lab Session</span>
                 <h3>Smart Computer Lab</h3>
