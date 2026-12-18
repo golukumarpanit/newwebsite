@@ -143,7 +143,61 @@
       <div class="about-text">
         <span class="section-subtitle">ABOUT OUR INSTITUTION</span>
         <h2 class="section-title">A Legacy of Quality Computer & Technical Education</h2>
-        <p class="demo-tag">[Demo Content - Yahan aap apne institute ki jankari likh sakte hain]</p>
+
+        <!-- yt --> 
+         <style>
+          .gcsm-video-wrapper {
+              width: 100%;
+              max-width: 1200px;
+              margin: 0 auto;
+              padding: 0;
+          }
+
+          .gcsm-video-container {
+              position: relative;
+              width: 100%;
+              aspect-ratio: 16 / 9;
+              overflow: hidden;
+              border-radius: 12px;
+              background: #000;
+          }
+
+          .gcsm-video-container iframe {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              border: none;
+          }
+
+          /* Mobile Responsive */
+          @media (max-width: 768px) {
+              .gcsm-video-wrapper {
+                  width: 100%;
+                  padding: 0;
+              }
+
+              .gcsm-video-container {
+                  border-radius: 6px;
+              }
+          }
+          </style>
+
+          <div class="gcsm-video-wrapper">
+              <div class="gcsm-video-container">
+                  <iframe
+                      id="gcsmWelcomeVideo"
+                      src="https://www.youtube-nocookie.com/embed/YJpT6anp1o8?start=2&rel=0"
+                      title="WELCOME TO OUR GCSM | AKASH SIR"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerpolicy="strict-origin-when-cross-origin"
+                      allowfullscreen>
+                  </iframe>
+              </div>
+          </div>
+        <!-- ytend -->
+
         <p>Welcome to <strong>Global Computer Saksharta Mission</strong>. Hamara uddeshya har student ko modern digital duniya ke liye taiyar karna hai. Yahan college-level discipline ke saath har student ko personal computer lab aur practical training di jati hai.</p>
         <ul class="about-features">
           <li><i class="fa-solid fa-circle-check"></i> Government & Private Job Valid Certificates</li>
@@ -340,10 +394,16 @@
       <div class="feature-box">
         <span class="section-subtitle">ONLINE VERIFICATION</span>
         <h3>Verify Student Certificate</h3>
-        <p>Apna Registration Number daal kar status check karein (Demo ID: GCSM202601).</p>
+        <p>Pick your session year from the list to view your current status.</p>
+        <!-- form open -->
         <form id="verifyForm" class="custom-form">
-          <input type="text" id="certInput" placeholder="Enter Reg. No (e.g. GCSM202601)" required>
-          <button type="submit" class="btn-primary">Verify Now</button>
+          <input type="text" id="certInput" placeholder="Enter Your Name " required>
+           <select required>
+            <option value="2024">2024</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+           </select>
+          <button type="submit" class="btn-primary"> Verify Now</button>
         </form>
         <div id="verifyResult" class="verify-output"></div>
       </div>

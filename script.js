@@ -119,14 +119,9 @@ document.getElementById('closeLoginBtn').addEventListener('click', () => {
 // 4. Certificate Verification Demo
 document.getElementById('verifyForm').addEventListener('submit', function(e) {
   e.preventDefault();
-  const regNo = document.getElementById('certInput').value.trim().toUpperCase();
-  const output = document.getElementById('verifyResult');
-  if (regNo.startsWith('GCSM')) {
-    output.innerHTML = `<span style="color: green;">✔ Verified: ${regNo} is VALID (Course: ADCA | Grade: A+).</span>`;
-  } else {
-    output.innerHTML = `<span style="color: #b91c1c;">✖ Record Not Found. Demo ID: GCSM202601</span>`;
-  }
+  window.location.href = "Certification_Verification/certificate-verify.html";
 });
+
 
 // 5. Admission Form Alert
 document.getElementById('admissionForm').addEventListener('submit', function(e) {
