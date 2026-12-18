@@ -1,0 +1,668 @@
+
+.ml-300 {
+    display: flex;
+    align-content: center;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rightsidekrnahai{
+    display: flex;
+    background-color: rgb(56, 44, 221);
+    color: white;
+    border-radius: 9px;
+    width: 320px;
+    font-family: 'Times New Roman', serif;
+}
+.badmesamjhe{
+    margin-left: 100px;
+}
+
+.rollanddob{
+    display: flex;
+    padding-top: 5px;
+    margin-bottom: 0;
+}
+.linebetween{
+    height: 2px;
+    width: 160px;
+    background-color: black;
+}
+
+.cert{
+    float: right;
+    
+}
+.App {
+    border: solid rgb(5, 13, 122) 5px;
+    width: 210mm;
+    height: 297mm;
+    box-sizing: border-box; /* बॉडर और पैडिंग को A4 साइज के अंदर ही रखेगा */
+    /* margin: 0 auto; */
+    page-break-after: always;
+    display: flex;
+    justify-content: center;
+    /* justify-items: center; */
+    /* text-align: center; */
+}
+.maincontainer, .card {
+    display: flex;
+    height: 100%; /* 297mm फिक्स की जगह 100% रखें */
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+.card{
+    display: flex;
+    height: 297mm;
+    width: 210mm;
+    justify-content: center;
+    align-items: center;
+
+}
+
+/* .card-body{
+    height: 99%;
+    width: 210mm;
+    border: black solid 2px;
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    /* align-items: center; */
+
+.border-4{
+    height: 90%;
+}
+
+
+.Msnubid {
+    display: flex;
+    text-transform: uppercase;
+    width: 100%;
+    white-space: nowrap;
+}
+@font-face {
+  font-family: 'MyCambria';
+  src: url('./Cambria-Font-For-Windows.woff') format('woff');
+}
+.text-2xl{
+    font-family: 'MyCambria';
+    font-size: 24px;
+    font-weight: bold;
+    
+}
+
+.fonttitle {
+  font-family: 'MyCambria', Cambria, Georgia, serif;
+      font-size: 20px;
+      line-height: 1.65;
+      color: #222222;
+      /* background-color: #f9f9f9; */
+      margin: 0;
+      /* padding: 40px 20px; */
+      
+      /* Text ko smooth aur sharp banane ke liye */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+}
+.cert-cursive {
+    font-family: 'Cookie', cursive;
+    font-size: 28px;
+    font-weight: 400; /* या normal */
+    color: black
+    
+}
+.flex {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+}
+
+.Roll_nub {
+    white-space: nowrap;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+.dob-underline {
+    flex: 1;
+    font-size: 13pt;
+    min-width: 0;
+    margin: 0;
+    border-bottom: 3px dotted black;
+    text-align: center;
+    white-space: nowrap;
+
+    /* Har device aur browser ke liye font stack */
+    font-family: 'Times New Roman', 'Tinos', Times, serif;
+    -webkit-font-smoothing: antialiased;
+    text-transform: uppercase;
+}
+
+
+.Location_Point{
+    font-family: 'Times New Roman', 'Tinos', Times, serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 14pt;
+    
+
+}
+.Address_Rani {
+    display: inline-flex;            /* Taaki yeh bache hue space me hi kaam kare */
+    justify-content: center;         /* Text ko line ke center (beech) me rakhne ke liye */
+    flex-grow: 1;                    /* Bache hue poore page tak line ko kheenchne ke liye */
+    border-bottom: 4px dotted black; /* Moti dotted underline */
+    /* padding-bottom: 2px;             Text aur dots ke beech ki duri */
+    text-transform: uppercase;      
+    font-family: 'Times New Roman', 'Tinos', Times, serif;
+    -webkit-font-smoothing: antialiased;
+    font-weight: 400;
+    font-size: 13pt;
+    
+    
+}
+
+.ManageSingh {
+    display: flex;
+    width: 100%;
+    height: 105px;
+    min-height: 100px;
+    justify-content: space-between;
+    align-items: center;
+    /* margin-top: 10px; */
+}
+.ManageSinghtype{
+    display: flex;
+    width: 100%;
+    height: 150px;
+    min-height: 100px;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.ManageSingh img {
+    max-height: 130px;
+    object-fit: contain;
+}
+
+@font-face {
+    font-family: 'Comberia';
+    src: url('Cambria-Font-For-Windows.woff') format('woff2'), /* आधुनिक ब्राउज़र सबसे पहले इसे उठाएंगे */
+         url('fonts/comberia.woff') format('woff');   /* पुराना ब्राउज़र होने पर यह लोड होगा */
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+
+
+
+.flex-initial {
+    flex: 0 1 auto;
+}
+
+.normal-font {
+    font-size: 1rem; /* Adjust font size as needed */
+    border-bottom: 1px dotted black; /* Border style */
+    display: inline-block; /* Ensuring inline block display */
+}
+.ekmedekhanahai{
+    display: flex;
+    width: 100%;
+    background-color: rebeccapurple;
+   
+    /* padding: 5px;
+    margin-bottom: 1px;
+    border: 2px solid #000000;
+    border-radius: 5px;
+    box-sizing: border-box; */
+}
+.ekmedekhanahai1{
+    display: flex;
+    flex-direction: column;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 12pt;
+    margin: 0% auto;
+    width: 100%;  
+}
+.ekmedekhanahai1:hover {
+    background-color: #e3e6e8; /* Light color on hover */
+}
+
+.bichme {
+    margin-bottom: 10px;
+}
+
+.bichme button,
+.ekmedekhanaha button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    background-color: white;
+    color: rebeccapurple;
+    cursor: pointer;
+}
+.Roll_nub{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 12pt;
+}
+
+.bichme button:hover,
+.ekmedekhanahai button:hover {
+    background-color: rgb(240, 233, 233);
+}
+#croppedImage{
+    height: 100%;
+    width: 100%;
+
+}
+/* yaha se uspage ka css hai?? */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+}       
+/* Common CSS styles for both previews */
+.preview-container {
+    display: flex;
+    justify-content: left;
+    margin: 10px;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    
+
+ 
+   
+}
+.first-page{
+    margin: 10px;
+    margin-top: 0;
+    justify-items: center;
+    width: 500px;
+    display: none;
+    
+}
+.preview{
+    border: solid rgb(184, 171, 171) 1px;
+    justify-content: center;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+}
+
+
+.preview:first-child {
+    margin-right: 0;
+    flex: 0 0 60%; /* 60% width for the first preview */
+    box-shadow: 5px 5px 10px black;
+}
+/* .preview1{
+    width: 100%;
+    height: 100%;
+} */
+.form-container {  
+    height: 400px;
+    width: 500px;
+    border: solid 1px rgb(152, 147, 147);
+    border-left: none;
+    border-right: none;
+    
+    
+}
+#previewImage{
+    height: 100%;
+    width: 100%;
+}
+#textInputForm{  
+    margin: 0%;
+    width: 100%;
+}
+.akashpandey{
+    display: flex;
+    justify-items: center;
+    justify-content: center;
+    width: 100%;
+}
+.search-box{
+    display: flex;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    width: 95%;
+    
+}
+.somethingnew{
+    width: 100%;    
+    margin-bottom: 1px;
+    border: 1px solid #c7c3c3;
+    border-radius: 3px;
+    height: 30px;
+}
+.thakur{
+    background-color: rgb(255, 196, 0);
+    margin: 1px;
+}
+.loading{
+    color: #45a049;
+}
+.buttonlgado{
+    background-color: #edce1d;
+    margin: 2px;
+    border-radius: 1px;
+    
+}
+
+form {
+    max-width: 400px;
+    margin: 0 auto;
+    margin-left: 0px;
+}
+label {
+    display: flex;
+    
+    
+}
+input[type="text"],
+select {
+    width: 100%;    
+    margin-bottom: 1px;
+    border: 1px solid #c7c3c3;
+    border-radius: 3px;
+    height: 30px;
+    
+} 
+.input[type="text"] :hover{
+    background-color: #faf9f5;
+}  
+#uploadedImage {
+    max-width: 1200%;
+    display: block;
+    margin: 20px auto;
+    border-radius: 5px;
+}       
+
+#qrcode {
+padding: 0;
+margin: 0;
+}
+#qrcode img {
+width: 130px;
+height: 130px;
+margin: 0;
+padding: 0;
+margin-left: 55px;
+}
+
+
+/* yaha se second page ka css daal rhe hai */
+ body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }      
+        /* Common CSS styles for both previews */
+        
+        
+        .preview:first-child {
+            margin-right: 0;
+            flex: 0 0 60%; /* 60% width for the first preview */
+        }
+
+
+        
+        .previewgopal {
+        margin-top: 20px;
+        margin-left: 25px;
+        border: 5px solid #ccc;
+        padding: 15px;
+        width: 175px;
+        height: 175px;
+    }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            margin-left: 0px;
+        }
+        
+        
+        button {
+            display: block;
+            width: 50%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4caf50;
+            color: #fff;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        #uploadedImage {
+            max-width: 1200%;
+            display: block;
+            margin: 20px auto;
+            border-radius: 5px;
+        }      
+        #cropperContainer{
+            display: flex;
+            height: 150px;
+            width: 130px;
+        }
+        /* this is he used for background of a4 size */
+        .qradjustment{
+            height: 210px;
+            margin-top: 0;
+        }
+        
+        /* .Text_Manage{
+            height: 350px;
+        } */
+
+    
+    /* it's Starting point of Printing */
+    @media print {
+    @page {
+        size: A4 portrait;
+        margin: 30px;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm;
+        height: 297mm;
+        background: white;
+    }
+
+    .preview-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+    }
+/* yahi border decide krta hai  */
+    .App {
+        width: 100% !important;   /* dono taraf 4% ka barabar gap */
+    height: 100% !important;  /* upar niche 3% ka barabar gap */
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+        border: 5px solid rgb(5, 13, 122) !important;
+        page-break-after: always;
+        page-break-inside: avoid;
+        overflow: hidden !important;
+    }
+
+    .card {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .card-body {
+        width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .c-body {
+        width: 100% !important;
+        height: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .first-page,
+    .form-container,
+    .bichme,
+    button,
+    .search-box {
+        display: none !important;
+    }
+}
+/* it's end of print styles */
+
+
+/* ================================
+   HTML VIEW - A4 CONTENT FIT
+   ================================ */
+
+/* .second-page {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+     overflow: hidden; 
+} */
+
+.second-page #root {
+    width: 100%;
+    display: flex;
+    /* justify-content: center; */
+}
+
+/* .second-page {
+    width: min(210mm, 100vw) !important;
+    height: 297mm;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto;
+    overflow: hidden;
+} */
+
+/* .second-page  {
+    width: 100% !important;
+    max-width: 210mm;
+    height: 297mm;
+    box-sizing: border-box;
+} */
+
+.second-page .card {
+    width: 100% !important;
+    max-width: 210mm;
+    height: 297mm;
+    box-sizing: border-box;
+}
+
+.second-page .card-body {
+    width: 100% !important;
+    max-width: 100%;
+    height: 99%;
+    box-sizing: border-box;
+}
+
+.second-page ,
+.second-page {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.second-page  {
+    width: 100% !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* overflow: hidden; */
+}
+.c-body {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    margin: 0 auto;
+    border: blue solid 6px; /* 10px से घटाकर 6px किया ताकि अंदर स्पेस बचे */
+    padding: 10px; /* कंटेंट के लिए सुरक्षित गैप */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* कंटेंट को व्यवस्थित रूप से बांटेगा */
+}
+
+/* Long text page ke bahar na nikle */
+.second-page .cert-body {
+    max-width: 100%;
+    box-sizing: border-box;
+    /* overflow: hidden; */
+}
+
+.second-page .cert-body .flex {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Address / long course name */
+.second-page .Address_Rani,
+.second-page #courseName,
+.second-page #studentName,
+.second-page #fatherName {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+/* Footer ko page ke andar rakhe */
+.second-page  {
+    max-width: 100%;
+    box-sizing: border-box;
+    /* overflow: hidden; */
+}
+.heygod{
+    display: flex;
+    flex-direction: column;
+    /* font-size: 12pt */
+    font-family: 'Times New Roman', 'Tinos', Times, serif;
+    -webkit-font-smoothing: antialiased;
+
+}
+.Salaqr{
+    height: 10px;
+}
+
+.weblink{
+    display: flex;
+    color: blue;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+
+}
+
+
+    
+   
+    
+    
+

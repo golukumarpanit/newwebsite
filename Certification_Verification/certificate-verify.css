@@ -1,0 +1,452 @@
+/* =========================================================
+   GCSM INSTITUTE - MODERN RESPONSIVE VERIFICATION CSS
+   (Matches Main Website Theme: Navy #0f172a & Gold #f59e0b)
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.context {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px;
+}
+
+/* Top Marquee / Title Bar */
+.context__inner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  padding: 14px 20px;
+  border-radius: 10px;
+  border-bottom: 3px solid #f59e0b;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+.company-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #f59e0b;
+}
+
+/* Inner Navigation Buttons */
+.header {
+  background: #ffffff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+  border: 1px solid #e2e8f0;
+}
+
+.allbutton {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.allbutton .buttom {
+  text-decoration: none;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  transition: all 0.25s ease;
+}
+
+.allbutton .buttom:hover {
+  background-color: #0f172a;
+  color: #f59e0b;
+  border-color: #0f172a;
+}
+
+/* Main Heading ("Results") */
+.Results {
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 24px;
+  position: relative;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.Results::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: #f59e0b;
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* =========================================================
+   3 SEARCH PANELS (ADCA, TYPING, MARKSHEET) - PC & MOBILE
+   ========================================================= */
+.adca-box-merge {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.panel {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 20px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+  border-top-color: #f59e0b;
+}
+
+.panel-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Course Title Label inside Card */
+.input-box label.swag {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 12px 10px;
+  border-radius: 8px;
+  line-height: 1.4;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-box label:not(.swag) {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.input-box input[type="text"],
+.input-box select {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: #0f172a;
+  background-color: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.input-box input[type="text"]:focus,
+.input-box select:focus {
+  border-color: #f59e0b;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+}
+
+/* Check Result Button */
+.btn.search-btn {
+  margin-top: 20px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: all 0.25s ease;
+}
+
+.btn.search-btn:hover {
+  background: #f59e0b;
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+}
+
+/* =========================================================
+   OUR SERVICES CARDS SECTION
+   ========================================================= */
+.ourservice {
+  margin: 35px 0;
+}
+
+.box-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.box_container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #f59e0b;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.box_container h3 {
+  font-size: 1.05rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.box_container p {
+  font-size: 13.5px;
+  color: #64748b;
+}
+
+/* =========================================================
+   BOTTOM LINKS & CAMPUS INFO SECTION
+   ========================================================= */
+.WebsiteLinks {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 28px 22px;
+  margin-top: 30px;
+  border-top: 4px solid #f59e0b;
+}
+
+.Section_One {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.Content_section:empty {
+  display: none;
+}
+
+.Content_section:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.Content_section:first-child h2 {
+  width: 100%;
+  font-size: 1.2rem;
+  color: #f59e0b !important;
+  margin-bottom: 8px;
+}
+
+.Content_section .buttom {
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: 0.2s;
+}
+
+.Content_section .buttom:hover {
+  background: #f59e0b;
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.Content_section img {
+  max-width: 85px;
+  height: auto;
+  margin-bottom: 8px;
+  background: #ffffff;
+  padding: 5px;
+  border-radius: 8px;
+}
+
+.campus {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.adress {
+  font-size: 13.5px;
+  color: #cbd5e1 !important;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   CERTIFICATE PREVIEW, CROPPER & PRINT STYLES (PRESERVED)
+   ========================================================= */
+.preview-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin: 20px auto;
+  border-radius: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.preview {
+  border: 1px solid #cbd5e1;
+  width: 100%;
+}
+
+.preview:first-child {
+  flex: 0 0 60%;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+#croppedImage,
+#previewImage {
+  height: 100%;
+  width: 100%;
+}
+
+#cropperContainer {
+  height: 155px;
+  width: 140px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+#qrcode img {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto;
+  display: block;
+}
+
+.first-page,
+.second-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 12px;
+}
+
+#secondPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  background: #ffffff;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #secondPage,
+  #secondPage * {
+    visibility: visible !important;
+  }
+  #secondPage {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 190mm;
+    height: 277mm;
+    margin: 0 auto;
+    background: white !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: avoid;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: 12pt !important;
+    display: block !important;
+  }
+}
+
+/* =========================================================
+   MOBILE & TABLET RESPONSIVE ADJUSTMENTS
+   ========================================================= */
+@media (max-width: 992px) {
+  .adca-box-merge,
+  .box-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .context {
+    padding: 10px;
+  }
+
+  .company-title {
+    font-size: 1rem;
+  }
+
+  .Results {
+    font-size: 1.4rem;
+  }
+
+  .adca-box-merge,
+  .box-row,
+  .Section_One {
+    grid-template-columns: 1fr;
+  }
+
+  .input-box label.swag {
+    min-height: auto;
+    padding: 10px;
+    font-size: 0.98rem;
+  }
+
+  .panel {
+    padding: 18px 15px;
+  }
+
+  .preview-container {
+    flex-direction: column;
+  }
+}
