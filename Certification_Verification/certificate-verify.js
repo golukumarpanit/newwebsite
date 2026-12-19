@@ -26,15 +26,5 @@ function searchTyping() {
   window.open(targetUrl, "_blank");
 }
 
-// Marksheet Search (New Tab)
-function searchMarksheet() {
-  const session = document.getElementById("marksheet-session").value;
-  const rollNo = document.getElementById("marksheet-rollNo").value.trim();
+// Log in  (New Tab)
 
-  if (!rollNo) {
-    alert("Please enter your Roll Number.");
-    return;
-  }
-
-  alert("Marksheet verification link abhi update nahi hua hai.");
-}

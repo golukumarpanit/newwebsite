@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSM Institute | Luxury Student Registration</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --navy-deep: #060f1e;
+            --navy-card: #0d1f3c;
+            --gold-bright: #f5d061;
+            --gold-rich: #d4af37;
+            --gold-dark: #aa821c;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.96);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top right, #163263, var(--navy-deep) 70%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #1e293b;
+        }
+
+        /* MAIN LUXURY CONTAINER */
+        .wrapper {
+            width: 94%;
+            max-width: 580px;
+            margin: 30px auto;
+            background: var(--glass-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.25);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+        }
+
+        /* TOP AUTO SLIDER BANNER */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 190px;
+            overflow: hidden;
+            background: var(--navy-deep);
+            border-bottom: 3px solid var(--gold-rich);
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.9s ease-in-out, transform 4s ease;
+            transform: scale(1.05);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-overlay {
+            width: 100%;
+            padding: 18px 22px;
+            background: linear-gradient(to top, rgba(6, 15, 30, 0.95) 20%, rgba(6, 15, 30, 0.3) 85%, transparent);
+            color: var(--white);
+        }
+
+        .slide-tag {
+            display: inline-block;
+            background: var(--gold-rich);
+            color: var(--navy-deep);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .slide-overlay h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 18px;
+            color: var(--gold-bright);
+            letter-spacing: 0.5px;
+        }
+
+        .slide-overlay p {
+            font-size: 12px;
+            color: #e2e8f0;
+        }
+
+        .slider-dots {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            width: 22px;
+            border-radius: 10px;
+            background: var(--gold-bright);
+        }
+
+        /* FORM BODY */
+        .form-body {
+            padding: 28px 30px 32px;
+        }
+
+        .title-area {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .title-area h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            color: var(--navy-deep);
+            font-weight: 800;
+        }
+
+        .title-area p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        .center-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fef9c3;
+            border: 1px solid var(--gold-rich);
+            color: #854d0e;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        /* INPUT FLOW STYLING */
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 14px;
+            color: var(--gold-dark);
+            font-size: 15px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 12px 14px 12px 42px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            background: var(--white);
+            border-color: var(--gold-rich);
+            box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.18);
+            transform: translateY(-1px);
+        }
+
+        /* SMOOTH COURSE SELECTION CARDS FLOW */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .course-card {
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 12px;
+            cursor: pointer;
+            background: #f8fafc;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            border-color: var(--gold-rich);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(10, 25, 47, 0.08);
+        }
+
+        .course-card.selected {
+            background: linear-gradient(135deg, var(--navy-deep), var(--navy-card));
+            border-color: var(--gold-bright);
+            color: var(--white);
+            box-shadow: 0 8px 20px rgba(10, 25, 47, 0.25);
+        }
+
+        .course-card h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+
+        .course-card.selected h4 {
+            color: var(--gold-bright);
+        }
+
+        .course-card span {
+            font-size: 11px;
+            color: #64748b;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .course-card.selected span {
+            color: #cbd5e1;
+        }
+
+        .check-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            color: var(--gold-bright);
+            font-size: 14px;
+            opacity: 0;
+            transition: 0.2s;
+        }
+
+        .course-card.selected .check-badge {
+            opacity: 1;
+        }
+
+        /* LIGHTING / SHIMMER SUBMIT BUTTON */
+        .btn-lighting {
+            position: relative;
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-bright), var(--gold-rich));
+            color: var(--navy-deep);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.45);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-lighting:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 35px rgba(245, 208, 97, 0.75);
+        }
+
+        /* Continuous Light Sweep Animation */
+        .btn-lighting::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            transform: skewX(-25deg);
+            animation: lightSweep 2.6s infinite ease-in-out;
+        }
+
+        @keyframes lightSweep {
+            0% { left: -100%; }
+            55% { left: 140%; }
+            100% { left: 140%; }
+        }
+
+        /* BLACK BOTTOM LOCATION BAR */
+        .bottom-bar {
+            background: #000000;
+            color: #ffffff;
+            text-align: center;
+            padding: 13px 15px;
+            font-size: 12px;
+            border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        @media (max-width: 480px) {
+            .course-grid { grid-template-columns: 1fr; }
+            .form-body { padding: 22px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- TOP AUTO SLIDER -->
+        <div class="slider-container">
+            <div class="slider-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="slide active" style="background-image: url('https://img.magnific.com/free-photo/closeup-scarlet-macaw-from-side-view-scarlet-macaw-closeup-head_488145-3540.jpg?semt=ais_hybrid&w=740&q=80');">
+                <div class="slide-overlay">
+                    <span class="slide-tag">Admissions Open 2026</span>
+                    <h2>Smart Digital Classrooms</h2>
+                    <p>100% Practical Training with Modern Computer Labs</p>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('https://media.istockphoto.com/id/814423752/photo/eye-of-model-with-colorful-art-make-up-close-up.jpg?s=612x612&w=0&k=20&c=l15OdMWjgCKycMMShP8UK94ELVlEGvt7GmB_esHWPYE=');">
+                <div class="slide-overlay">
+                    <span class="slide-tag">ISO Certified</span>
+                    <h2>Career-Oriented Courses</h2>
+                    <p>ADCA, DCA, Tally Prime with GST & Professional Typing</p>
+                </div>
+            </div>
+
+            <div class="slide" style="background-image: url('https://img.magnific.com/free-photo/smiling-young-woman-holding-retro-camera_329181-142.jpg?semt=ais_hybrid&w=740&q=80');">
+                <div class="slide-overlay">
+                    <span class="slide-tag">Verified Certification</span>
+                    <h2>Online QR Verified Marksheet</h2>
+                    <p>Instant Digital Certificate Verification & Placement Support</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN FORM SECTION -->
+        <div class="form-body">
+            <div class="title-area">
+                <h1>Student Registration</h1>
+                <p>Global Computer Saksharta Mission (GCSM)</p>
+                <div id="centerBadge" class="center-pill">
+                    <i class="fas fa-id-badge"></i> Center ID: <span id="activeUniqueId">MAIN</span>
+                </div>
+            </div>
+
+            <form id="luxuryRegForm">
+                <!-- Center Unique ID (Auto-fills from ?id=M1003 or editable) -->
+                <div class="input-group" id="idFieldGroup">
+                    <label>Center / Reference ID *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-key"></i>
+                        <input type="text" id="regUniqueId" placeholder="Enter Center ID (e.g. M1003)" style="text-transform:uppercase;" required>
+                    </div>
+                </div>
+
+                <!-- Student Name -->
+                <div class="input-group">
+                    <label>Student Full Name *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-graduate"></i>
+                        <input type="text" id="regName" placeholder="Enter student's full name" required>
+                    </div>
+                </div>
+
+                <!-- Father's Name -->
+                <div class="input-group">
+                    <label>Father's Name *</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-tie"></i>
+                        <input type="text" id="regFather" placeholder="Enter father's name" required>
+                    </div>
+                </div>
+
+                <!-- Mobile Number -->
+                <div class="input-group">
+                    <label>Mobile Number (WhatsApp) *</label>
+                    <div class="input-wrapper">
+                        <i class="fab fa-whatsapp"></i>
+                        <input type="tel" id="regMobile" placeholder="10-digit WhatsApp number" pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                </div>
+                <!-- Interactive Course Flow Cards -->
+                <div class="input-group">
+                    <label>Choose Your Course *</label>
+                    <input type="hidden" id="regCourse" required>
+                    <div class="course-grid">
+                        <div class="course-card" onclick="selectCourse(this, 'ADCA')">
+                            <i class="fas fa-check-circle check-badge"></i>
+                            <h4>ADCA</h4>
+                            <span>12 Months • Advance Diploma</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this, 'DCA')">
+                            <i class="fas fa-check-circle check-badge"></i>
+                            <h4>DCA</h4>
+                            <span>6 Months • Computer Diploma</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this, 'Tally Prime')">
+                            <i class="fas fa-check-circle check-badge"></i>
+                            <h4>Tally Prime</h4>
+                            <span>3 Months • Accounting & GST</span>
+                        </div>
+                        <div class="course-card" onclick="selectCourse(this, 'Computer Typing')">
+                            <i class="fas fa-check-circle check-badge"></i>
+                            <h4>Typing</h4>
+                            <span>Hindi & English Speed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lighting Submit Button -->
+                <button type="submit" id="submitBtn" class="btn-lighting">
+                    <i class="fas fa-paper-plane"></i> COMPLETE REGISTRATION
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- BLACK LOCATION FOOTER -->
+    <footer class="bottom-bar">
+        <i class="fas fa-map-marker-alt"></i> Global Computer Saksharta Mission (GCSM Institute) | All Rights Reserved &copy; 2026
+    </footer>
+
+    <script>
+        // APNA PURANA GOOGLE APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN
+        const OLD_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3HQdEQLczb9mTlP1Hi0P2Py1SwjhudHCtSP6TSioXGU9Yzp2W7K50_KJ0oxszx-Ib/exec";
+
+        // 1. AUTO SLIDER LOGIC (Har 3.5 second mein photo change hogi)
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+
+        setInterval(() => {
+            slides[slideIndex].classList.remove("active");
+            dots[slideIndex].classList.remove("active");
+            slideIndex = (slideIndex + 1) % slides.length;
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }, 3500);
+
+        // 2. URL SE ?id=M1003 AUTO-DETECT KARNA
+        window.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const urlId = params.get("id");
+            const idInput = document.getElementById("regUniqueId");
+            const badgeText = document.getElementById("activeUniqueId");
+
+            if (urlId) {
+                const cleanId = urlId.trim().toUpperCase();
+                idInput.value = cleanId;
+                badgeText.innerText = cleanId;
+                document.getElementById("idFieldGroup").style.display = "none";
+            } else {
+                idInput.addEventListener("input", () => {
+                    badgeText.innerText = idInput.value.trim().toUpperCase() || "MAIN";
+                });
+            }
+        });
+
+        // 3. COURSE CARD SELECTION FLOW
+        function selectCourse(cardElement, courseName) {
+            document.querySelectorAll(".course-card").forEach(c => c.classList.remove("selected"));
+            cardElement.classList.add("selected");
+            document.getElementById("regCourse").value = courseName;
+        }
+
+        // 4. FORM SUBMIT -> SEEDHA PURANI GOOGLE SHEET MEIN SAVE HOGA
+        document.getElementById("luxuryRegForm").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const selectedCourse = document.getElementById("regCourse").value;
+            if (!selectedCourse) {
+                alert("Kripya pehle ek Course select karein!");
+                return;
+            }
+
+            if (OLD_APPS_SCRIPT_URL === "YOUR_OLD_ADMISSION_APPS_SCRIPT_URL_HERE") {
+                alert("Kripya code mein apna OLD_APPS_SCRIPT_URL lagayein!");
+                return;
+            }
+
+            const btn = document.getElementById("submitBtn");
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> SAVING REGISTRATION...`;
+            btn.disabled = true;
+
+            const payload = {
+                uniqueId: document.getElementById("regUniqueId").value.trim().toUpperCase(),
+                name: document.getElementById("regName").value.trim(),
+                fatherName: document.getElementById("regFather").value.trim(),
+                mobile: document.getElementById("regMobile").value.trim(),
+                course: selectedCourse
+            };
+
+            try {
+                await fetch(OLD_APPS_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                alert(`Registration Successful!\nStudent: ${payload.name}\nCourse: ${payload.course}\nCenter ID: ${payload.uniqueId}`);
+                this.reset();
+                document.querySelectorAll(".course-card").forEach(c => c.classList.remove("selected"));
+                document.getElementById("regCourse").value = "";
+
+                const urlId = new URLSearchParams(window.location.search).get("id");
+                if (urlId) document.getElementById("regUniqueId").value = urlId.toUpperCase();
+            } catch (err) {
+                alert("Network error! Dobara koshish karein.");
+            } finally {
+                btn.innerHTML = `<i class="fas fa-paper-plane"></i> COMPLETE REGISTRATION`;
+                btn.disabled = false;
+            }
+        });
+
+                // Auto Proper Case (Har word ka pehla letter Capital)
+        function toProperCase(str) {
+            return str.toLowerCase().replace(/\b\w/g, char => char.toUpperCase());
+        }
+
+        ["regName", "regFather"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener("input", () => {
+                    el.value = toProperCase(el.value);
+                });
+            }
+        });
+
+    </script>
+</body>
+</html>

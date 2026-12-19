@@ -213,9 +213,9 @@ function openVerifyPage(type) {
     homeSections.forEach(sec => sec.style.display = 'none');
     workspace.style.display = 'block';
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else if (type === 'marksheet') {
+  } else if (type === 'Admin_Page') {
     // Abhi ke liye placeholder, baad me marksheet file jodeneg
-    alert('Online Marksheet Verification jald hi joda jayega!');
+    window.open("Client_Base/admin.html", "_blank");
   }
 }
 

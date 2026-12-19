@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSM Institute | Admin Management Portal</title>
+    <!-- Google Fonts for Luxury College Look -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Connected CSS File -->
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+        <!-- LOGIN SCREEN -->
+    <div id="loginScreen" class="login-overlay">
+        <div class="login-box">
+            <div class="brand-badge">GCSM INSTITUTE</div>
+            <h2>Management Portal</h2>
+            <p class="subtitle">Global Computer Saksharta Mission</p>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label>Select Role</label>
+                    <select id="loginRole" required>
+                        <option value="admin">Owner / Admin (All Centers)</option>
+                        <option value="staff">Center (Unique ID Login)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>User ID / Center Unique ID</label>
+                    <input type="text" id="loginUser" placeholder="e.g. admin OR M1003" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPass" placeholder="Enter Password" required>
+                </div>
+                <button type="submit" class="btn-gold full-width">Secure Login <i class="fas fa-arrow-right"></i></button>
+            </form>
+            <!-- <div class="demo-hint">
+                <small><b>Owner:</b> admin / gcsm123 | <b>Sample Center:</b> M1003 / pass1003</small>
+            </div> -->
+        </div>
+    </div>
+
+
+    <!-- MAIN DASHBOARD (Hidden until login) -->
+    <div id="dashboardWrapper" class="dashboard-container hidden">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>GCSM PORTAL</h3>
+                <span id="roleBadge" class="role-tag">ADMIN</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="active" data-tab="overview"><i class="fas fa-chart-pie"></i> Dashboard Overview</li>
+                <li data-tab="admissions"><i class="fas fa-user-graduate"></i> Student Admissions</li>
+                <li data-tab="certificates"><i class="fas fa-certificate"></i> Certificate Manager</li>
+                <li data-tab="clients" class="admin-only"><i class="fas fa-link"></i> Client Registration Links</li>
+                <li data-tab="whatsapp"><i class="fab fa-whatsapp"></i> Fee & WhatsApp Alerts</li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-bar">
+                <div class="header-title">
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p>Welcome back, <span id="loggedUserName">Administrator</span></p>
+                </div>
+                <div class="header-actions">
+                    <button id="syncSheetBtn" class="btn-navy"><i class="fas fa-sync-alt"></i> Sync Database</button>
+                    <a href="../index.html" class="btn-gold-sm" target="_blank"><i class="fas fa-globe"></i> Main Website</a>
+                </div>
+            </header>
+
+            <!-- TAB 1: OVERVIEW -->
+            <section id="tab-overview" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalStudents">0</h3>
+                            <p>Total Registered Students</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-award"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statTotalCerts">0</h3>
+                            <p>Issued Certificates</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="fas fa-building"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statActiveClients">0</h3>
+                            <p>Active Client Centers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-icon"><i class="fas fa-bell"></i></div>
+                        <div class="stat-info">
+                            <h3 id="statHeatCount">0</h3>
+                            <p>Pending Fee ("Heat" Status)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Quick Actions</h3>
+                    </div>
+                    <div class="quick-actions-grid">
+                        <button class="action-tile" onclick="switchTab('admissions')"><i class="fas fa-user-plus"></i> New Student Admission</button>
+                        <button class="action-tile" onclick="switchTab('certificates')"><i class="fas fa-file-signature"></i> Add Certificate Record</button>
+                        <button class="action-tile admin-only" onclick="switchTab('clients')"><i class="fas fa-key"></i> Generate Client ID</button>
+                        <button class="action-tile" onclick="switchTab('whatsapp')"><i class="fab fa-whatsapp"></i> Check 30-Day Fee Alerts</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: STUDENT ADMISSIONS -->
+                        <!-- TAB 2: STUDENT ADMISSIONS (Live from Google Sheet) -->
+            <section id="tab-admissions" class="tab-content">
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Live Admission Records <small id="lastSyncTime" style="font-weight:normal; color:#64748b; margin-left:10px;"></small></h3>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <select id="adminCenterFilter" class="search-input admin-only">
+                                <option value="ALL">All Centers (Owner View)</option>
+                            </select>
+                            <input type="text" id="searchStudent" class="search-input" placeholder="Search name, mobile, ID...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date / Time</th>
+                                    <th>Unique ID</th>
+                                    <th>Student Name</th>
+                                    <th>Father's Name</th>
+                                    <th>Mobile</th>
+                                    <th>Course</th>
+                                    <th>Application Status (Col G)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admissionTableBody">
+                                <tr><td colspan="7" style="text-align:center;">Loading records from Database...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- TAB 3: CERTIFICATE MANAGER -->
+            <section id="tab-certificates" class="tab-content">
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Issue / Update Certificate Data</h3>
+                    </div>
+                    <form id="certForm" class="form-grid">
+                        <input type="text" id="certRoll" placeholder="Roll Number (e.g., GCSM202601)" required>
+                        <input type="text" id="certName" placeholder="Student Name" required>
+                        <select id="certCourse" required>
+                            <option value="">Select Course</option>
+                            <option value="Advance Diploma in Computer Application">ADCA (Twelve Months)</option>
+                            <option value="Diploma in Computer Application">DCA (Six Months)</option>
+                            <option value="Tally Prime">Tally Prime</option>
+                        </select>
+                        <input type="text" id="certSpeed" placeholder="Typing Speed (Optional, e.g. 35)" >
+                        <input type="url" id="certPhoto" placeholder="Google Drive Photo URL">
+                        <button type="submit" class="btn-gold">Publish Certificate</button>
+                    </form>
+                                    </div>
+
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Verified Certificate Database</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll No</th>
+                                    <th>Name</th>
+                                    <th>Course</th>
+                                    <th>Duration</th>
+                                    <th>Typing</th>
+                                    <th class="admin-only">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="certTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+                        <!-- TAB 4: CLIENT REGISTRATION LINKS & 30-DAY SUBSCRIPTION (Owner Only) -->
+            <section id="tab-clients" class="tab-content admin-only">
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Create / Update Center Unique ID & Login Password (30-Day Validity)</h3>
+                    </div>
+                    <form id="clientForm" class="form-grid">
+                        <input type="text" id="clientCode" placeholder="Unique ID (e.g., M1003)" required>
+                        <input type="text" id="clientCoachingName" placeholder="Coaching / Library Name" required>
+                        <input type="text" id="clientPassword" placeholder="Set Login Password" required>
+                        <button type="submit" class="btn-gold">Activate for 30 Days</button>
+                    </form>
+                </div>
+
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>Center IDs, Passwords & 30-Day Expiry Control</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Unique ID</th>
+                                    <th>Center Name</th>
+                                    <th>Password</th>
+                                    <th>Expiry Date (Days Left)</th>
+                                    <th>Status</th>
+                                    <th>Form Link</th>
+                                    <th>Subscription Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- TAB 5: FEE & WHATSAPP ALERTS -->
+            <section id="tab-whatsapp" class="tab-content">
+                <div class="card-panel">
+                    <div class="panel-header">
+                        <h3>30-Day Fee Reminder ("Heat" Status) & WhatsApp Logs</h3>
+                        <button id="runHeatCheckBtn" class="btn-navy"><i class="fas fa-bolt"></i> Run 30-Day Check Now</button>
+                    </div>
+                    <p class="info-note">Students who completed 30+ days since admission automatically move to <b>"heat"</b> status for fee reminders.</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Admission Date</th>
+                                    <th>Student Name</th>
+                                    <th>Mobile</th>
+                                    <th>Days Passed</th>
+                                    <th>Condition (Col O)</th>
+                                    <th>WhatsApp Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="whatsappTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOTTOM BLACK LOCATION BAR -->
+            <footer class="bottom-location-bar">
+                <span><i class="fas fa-map-marker-alt"></i> Global Computer Saksharta Mission (GCSM Institute) — Admin Control Panel</span>
+                <span>All Rights Reserved © 2026</span>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Connected JS File -->
+    <script src="admin-script.js"></script>
+</body>
+</html>
+
